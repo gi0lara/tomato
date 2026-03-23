@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Pomodoro Web</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- Checklist -->
+    <div class="checklist">
+        <h3>📝 CHECK LIST</h3>
+        <ul id="taskList"></ul>
+
+        <input type="text" id="taskInput" placeholder="Nueva tarea">
+        <button onclick="addTask()">Agregar</button>
+    </div>
+
+    <!-- Imagen + Timer -->
+    <div class="image-box">
+        <img src="{{ url_for('static', filename='marco.png') }}" alt="Marco">
+
+        <div class="timer-box">
+            <h2 id="estado">🍅 Pomodoro</h2>
+            <div id="timer">25:00</div>
+
+            <div class="buttons">
+                <button onclick="startPomodoro()">▶</button>
+                <button onclick="pausePomodoro()">⏸</button>
+                <button onclick="resetPomodoro()">⏹</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
